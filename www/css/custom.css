@@ -1266,3 +1266,26 @@ html {
       flex-basis: calc((100% - 2.4rem) / 2);
     }
   }
+
+  /* FAQ: 6 questions + the "Still have a question?" box make an odd count, so the box spans both columns from 750px.
+     Inside it, text left and button right */
+  @media (min-width: 750px) {
+    .faq-more {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 3.2rem;
+      align-items: center;
+    }
+    .faq-more .faq-q {
+      grid-column: 1;
+    }
+    .faq-more p {
+      grid-column: 1;
+      margin: 0;
+    }
+    .faq-more .button {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
