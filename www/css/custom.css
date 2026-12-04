@@ -1089,3 +1089,180 @@ html {
       padding-top: 12rem;
     }
   }
+
+  /* Builds (index.html, after Getting started): carousel of cars from shop.rusefi.com/builds.
+     Native horizontal scroll with snap, so phones swipe; one card plus a peek of the next on phones, two cards from 750px.
+     Arrows and dots appear only when site.js has run (.is-ready); without JS the scrollbar stays */
+  .builds-track {
+    display: flex;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+    padding-bottom: 1.2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .builds-track:focus-visible {
+    outline: 2px solid #F15A24;
+    outline-offset: 2px;
+  }
+  .build-card {
+    flex: 0 0 85%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border: 1px solid #E1E1E1;
+    border-radius: 6px;
+    background: #FFFFFF;
+  }
+  .build-photo {
+    display: block;
+  }
+  .build-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #EEEEEE;
+  }
+  .build-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.6rem 2rem 2rem;
+  }
+  .build-body p {
+    margin: 0 0 1rem;
+  }
+  /* Board name: links to the board in the shop. No uppercase, so product names keep their spelling (rusefi-brand.md §6) */
+  .build-tag {
+    align-self: flex-start;
+    margin-bottom: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid #F15A24;
+    border-radius: 3px;
+    color: #B8441A;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .build-tag:hover,
+  .build-tag:focus-visible {
+    background: #F15A24;
+    color: #FFFFFF;
+  }
+  .build-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: #252A2B;
+  }
+  .build-by {
+    font-size: 1.4rem;
+    color: #757575;
+  }
+  /* Links row sits at the bottom so the cards line up */
+  .build-body .build-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    margin: auto 0 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid #EEEEEE;
+    font-weight: 600;
+  }
+  .builds-nav {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+  }
+  .builds-carousel {
+    margin-bottom: 2.4rem;
+  }
+  .builds-carousel.is-ready .builds-nav {
+    display: flex;
+  }
+  .builds-carousel.is-ready .builds-track {
+    padding-bottom: 0;
+    scrollbar-width: none;
+  }
+  .builds-carousel.is-ready .builds-track::-webkit-scrollbar {
+    display: none;
+  }
+  /* Round arrow buttons; resets Skeleton's default button look */
+  .builds-nav .builds-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #D0D0D0;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #252A2B;
+    font-size: 1.4rem;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+  .builds-nav .builds-arrow:hover,
+  .builds-nav .builds-arrow:focus-visible {
+    border-color: #F15A24;
+    color: #B8441A;
+  }
+  .builds-nav .builds-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+    border-color: #D0D0D0;
+    color: #252A2B;
+  }
+  .builds-dots {
+    display: flex;
+  }
+  /* Each dot is a 2.4rem tap target with a small visible dot inside */
+  .builds-dots button {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    line-height: 1;
+  }
+  .builds-dots button::before {
+    content: "";
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    margin: auto;
+    border-radius: 50%;
+    background: #D0D0D0;
+  }
+  .builds-dots button[aria-current="true"]::before {
+    background: #F15A24;
+  }
+  .builds-dots button:focus-visible {
+    outline: 2px solid #F15A24;
+  }
+  /* Builds and FAQ are both white: thin line between them, as between FAQ and Firmware features */
+  #faq {
+    border-top: 1px solid #E1E1E1;
+  }
+  @media (min-width: 750px) {
+    .builds-track {
+      gap: 2.4rem;
+    }
+    .build-card {
+      flex-basis: calc((100% - 2.4rem) / 2);
+    }
+  }
