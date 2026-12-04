@@ -141,3 +141,69 @@ document.addEventListener('click', function (e) {
     transport_type: 'beacon'
   });
 });
+
+// Builds carousel (#builds on index.html): arrows and dots for the scrolling row of cards.
+// The row itself is native scroll with snap, so it swipes on phones and works without this script.
+// One dot per scroll position: 5 on phones (one card in view), 4 from 750px (two cards in view).
+document.addEventListener('DOMContentLoaded', function () {
+  var carousel = document.querySelector('.builds-carousel');
+  if (!carousel) return;
+  var track = carousel.querySelector('.builds-track');
+  var cards = track.querySelectorAll('.build-card');
+  var prev = carousel.querySelector('.builds-prev');
+  var next = carousel.querySelector('.builds-next');
+  var dotsBox = carousel.querySelector('.builds-dots');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dots = [];
+  if (cards.length < 2) return;
+
+  function step() { return (cards[1].offsetLeft - cards[0].offsetLeft) || 1; }
+  function maxScroll() { return track.scrollWidth - track.clientWidth; }
+  function positions() { return Math.max(1, cards.length - Math.round(track.clientWidth / step()) + 1); }
+  function current() {
+    if (track.scrollLeft >= maxScroll() - 2) return positions() - 1;
+    return Math.min(Math.round(track.scrollLeft / step()), positions() - 1);
+  }
+  function go(i) {
+    track.scrollTo({ left: Math.min(i * step(), maxScroll()), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function update() {
+    var i = current();
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= maxScroll() - 2;
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].setAttribute('aria-current', k === i ? 'true' : 'false');
+    }
+  }
+
+  function buildDots() {
+    var n = positions();
+    if (n === dots.length) return update();
+    dotsBox.innerHTML = '';
+    dots = [];
+    for (var k = 0; k < n; k++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Show ' + cards[k].querySelector('.build-title').textContent);
+      dot.addEventListener('click', go.bind(null, k));
+      dotsBox.appendChild(dot);
+      dots.push(dot);
+    }
+    update();
+  }
+
+  prev.addEventListener('click', function () { go(current() - 1); });
+  next.addEventListener('click', function () { go(current() + 1); });
+
+  var ticking = false;
+  track.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; update(); });
+  });
+  window.addEventListener('resize', buildDots);
+
+  carousel.classList.add('is-ready');
+  buildDots();
+});
