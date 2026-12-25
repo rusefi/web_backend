@@ -64,7 +64,28 @@ class listener implements EventSubscriberInterface
 //			'core.search_get_posts_data'				=> 'search_get_posts_data',
 //			'core.search_modify_tpl_ary'				=> 'search_modify_tpl_ary',
 			'core.user_setup'                           => 'user_setup',
+			'core.mcp_queue_approve_details_template'    => 'mcp_queue_approve_details_template',
 		);
+	}
+
+	public function mcp_queue_approve_details_template($event)
+	{
+		global $phpbb_root_path, $phpEx;
+
+		$post_data = $event['post_data'];
+		if (empty($post_data['S_CAN_DELETE_POST']) || !empty($post_data['U_MCP_ACTION']))
+		{
+			return;
+		}
+
+		// The queue renders the post details form without its quick-mod action in phpBB 3.3.20.
+		$post_id = (int) $event['post_id'];
+		$forum_id = (int) $event['post_info']['forum_id'];
+		$post_data['U_MCP_ACTION'] = append_sid(
+			"{$phpbb_root_path}mcp.$phpEx",
+			"i=main&amp;quickmod=1&amp;mode=post_details&amp;f=$forum_id&amp;p=$post_id"
+		);
+		$event['post_data'] = $post_data;
 	}
 
 	/**
